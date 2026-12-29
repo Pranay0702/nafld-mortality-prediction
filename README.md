@@ -1,6 +1,6 @@
 # Mortality Prediction in a Fatty Liver Disease Study
 
-[![Tests](https://github.com/Pranay0702/liver_disease_prediction-/actions/workflows/tests.yml/badge.svg)](https://github.com/Pranay0702/liver_disease_prediction-/actions/workflows/tests.yml)
+[![Tests](https://github.com/Pranay0702/nafld-mortality-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/Pranay0702/nafld-mortality-prediction/actions/workflows/tests.yml)
 
 An end-to-end machine learning project that predicts who died during a study of 17,549 people with and without non-alcoholic fatty liver disease (NAFLD). It covers data cleaning, model comparison, survival analysis, explainability, an interactive demo and automated tests.
 
@@ -34,8 +34,8 @@ An end-to-end machine learning project that predicts who died during a study of 
 Requires Python 3.12. On macOS, XGBoost may also need `brew install libomp`.
 
 ```bash
-git clone https://github.com/Pranay0702/liver_disease_prediction-.git
-cd liver_disease_prediction-
+git clone https://github.com/Pranay0702/nafld-mortality-prediction.git
+cd nafld-mortality-prediction
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
