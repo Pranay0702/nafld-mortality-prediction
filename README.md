@@ -6,7 +6,9 @@ An end-to-end machine learning project that predicts who died during a study of 
 
 **By Pranay Shakya** · Python, scikit-learn, XGBoost, statsmodels, Streamlit, pytest, GitHub Actions
 
-![Demo app](images/demo.png)
+**[▶ Try the live demo](https://nafld-mortality-prediction.streamlit.app/)** (it may take a moment to wake up)
+
+[![Demo app](images/demo.png)](https://nafld-mortality-prediction.streamlit.app/)
 
 ## Highlights
 

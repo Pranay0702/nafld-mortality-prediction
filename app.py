@@ -10,10 +10,10 @@ CONDITIONS = {
     "nafld_case": "Fatty liver disease (NAFLD)",
     "diabetes": "Diabetes",
     "hypertension": "High blood pressure",
-    "dyslipidemia": "Abnormal cholesterol or blood fats",
+    "dyslipidemia": "Abnormal cholesterol",
     "heart_failure": "Heart failure",
     "heart_attack": "Heart attack",
-    "angina_ischemia": "Angina or reduced blood flow to the heart",
+    "angina_ischemia": "Angina or ischemia",
     "atrial_fibrillation": "Atrial fibrillation",
     "cardiac_arrest": "Cardiac arrest",
     "stroke": "Stroke",
@@ -71,9 +71,9 @@ with output:
     chart_data["Direction"] = ["Raises risk" if v > 0 else "Lowers risk" for v in top]
     st.altair_chart(
         alt.Chart(chart_data).mark_bar().encode(
-            x=alt.X("Effect:Q", title="Effect on predicted risk (SHAP value)"),
+            x=alt.X("Effect:Q", title="Effect (SHAP value)"),
             y=alt.Y("Feature:N", sort=None, title=None, axis=alt.Axis(labelLimit=260)),
-            color=alt.Color("Direction:N", title=None, legend=alt.Legend(orient="bottom"),
+            color=alt.Color("Direction:N", title=None, legend=alt.Legend(orient="top"),
                             scale=alt.Scale(domain=["Raises risk", "Lowers risk"],
                                             range=["#e74c3c", "#3498db"])),
             tooltip=["Feature", alt.Tooltip("Effect", format="+.2f")],
