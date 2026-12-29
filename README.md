@@ -2,9 +2,6 @@
 
 A machine learning project that predicts whether a participant in a non-alcoholic fatty liver disease (NAFLD) study died during follow-up. It compares KNN, Logistic Regression, Random Forest and XGBoost on a heavily imbalanced dataset, and adds a Cox survival model that accounts for follow-up time.
 
-Coursework for CU6051NI – Artificial Intelligence, by Pranay Shakya.
-
-> **Coursework only.** This model must not be used for medical decisions.
 
 ## Contents
 
