@@ -1,21 +1,54 @@
 # Mortality Prediction in a Fatty Liver Disease Study
 
-A machine learning project that predicts whether a participant in a non-alcoholic fatty liver disease (NAFLD) study died during follow-up. It compares KNN, Logistic Regression, Random Forest and XGBoost on a heavily imbalanced dataset, and adds a Cox survival model that accounts for follow-up time.
+[![Tests](https://github.com/Pranay0702/liver_disease_prediction-/actions/workflows/tests.yml/badge.svg)](https://github.com/Pranay0702/liver_disease_prediction-/actions/workflows/tests.yml)
 
-Coursework for CU6051NI – Artificial Intelligence, by Pranay Shakya.
+An end-to-end machine learning project that predicts who died during a study of 17,549 people with and without non-alcoholic fatty liver disease (NAFLD). It covers data cleaning, model comparison, survival analysis, explainability, an interactive demo and automated tests.
 
-> **Coursework only.** This model must not be used for medical decisions.
+**By Pranay Shakya** · Python, scikit-learn, XGBoost, statsmodels, Streamlit, pytest, GitHub Actions
+
+![Demo app](images/demo.png)
+
+## Highlights
+
+- **ROC-AUC of 0.852** on held-out data (95% CI 0.825–0.877), with well-calibrated probabilities.
+- **Found and fixed data leakage.** An early version reported a cross-validated F1 of 0.89 but scored only 0.35 on the test set, because SMOTE was applied before the folds were split.
+- **Corrected the target.** The outcome column was first read as a liver disease diagnosis. The dataset's documentation showed that it records death.
+- **Showed that SMOTE did not help.** It lowered ROC-AUC for every default model and distorted the predicted risks.
+- **NAFLD patients had about a 48% higher risk of dying** at any given time than matched controls, with the other features held equal.
+
+> **Not for medical use.** This is a learning project and must not be used for medical decisions.
 
 ## Contents
 
+- [Quick start](#quick-start)
 - [Results](#results)
 - [How it works](#how-it-works)
 - [Key findings](#key-findings)
 - [Dataset](#dataset)
-- [Run it](#run-it)
 - [Project structure](#project-structure)
 - [Limitations](#limitations)
 - [Future work](#future-work)
+
+## Quick start
+
+Requires Python 3.12. On macOS, XGBoost may also need `brew install libomp`.
+
+```bash
+git clone https://github.com/Pranay0702/liver_disease_prediction-.git
+cd liver_disease_prediction-
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+For the notebook, training and tests, install `requirements-dev.txt` instead:
+
+| Task | Command |
+|---|---|
+| Open the full analysis | `jupyter notebook nafld_mortality_analysis.ipynb` |
+| Retrain the final model | `python -m nafld.train` |
+| Run the tests | `python -m pytest` |
 
 ## Results
 
@@ -32,6 +65,18 @@ The final model is **XGBoost**, selected for the best cross-validated ROC-AUC (0
 The final model's 95% confidence intervals are 0.825–0.877 for ROC-AUC, 0.425–0.540 for recall and 0.397–0.501 for F1. The four tuned models perform almost equally well. The baseline has the highest accuracy but never identifies a death, so accuracy is not a useful way to rank them.
 
 ![Confusion matrix for the final model](images/final_confusion_matrix.png)
+
+### Who the model works for
+
+| Test group | People | Deaths | Recall | Precision | ROC-AUC |
+|---|---|---|---|---|---|
+| Female | 1,879 | 123 | 0.472 | 0.409 | 0.860 |
+| Male | 1,631 | 150 | 0.493 | 0.438 | 0.844 |
+| Under 50 | 1,456 | 22 | 0.045 | 1.000 | 0.709 |
+| 50 to 69 | 1,573 | 108 | 0.148 | 0.381 | 0.741 |
+| 70 and over | 481 | 143 | 0.804 | 0.429 | 0.767 |
+
+Performance is similar for women and men, but very different by age. The model finds 80% of deaths among people aged 70 and over, and only 1 of 22 among people under 50. Part of the overall ROC-AUC comes from separating older people from younger ones.
 
 ## How it works
 
@@ -171,7 +216,7 @@ Default models used SMOTE; tuned models did not.
 
 The data covers adults with NAFLD and matched controls. It comes from the R [`survival`](https://github.com/therneau/survival) package.
 
-**`liver_disease_dataset.csv`** is the `nafld1` table, with 462 duplicate rows that the notebook removes:
+**`data/participants.csv`** is the `nafld1` table, with 462 duplicate rows that the notebook removes:
 
 | Column | Meaning | Used as |
 |---|---|---|
@@ -183,7 +228,7 @@ The data covers adults with NAFLD and matched controls. It comes from the R [`su
 | `futime` | Days to death or last follow-up | Survival analysis only, never a feature |
 | `weight`, `height` | Weight in kg, height in cm | Excluded: summarised by `bmi` |
 
-**`nafld_events.csv`** is the `nafld3` table of dated diagnoses:
+**`data/medical_events.csv`** is the `nafld3` table of dated diagnoses:
 
 | Column | Meaning |
 |---|---|
@@ -199,34 +244,25 @@ Only 7.8% of participants died, a ratio of about 12 to 1. The test set keeps the
 
 ![Age and BMI distributions by outcome](images/feature_histograms.png)
 
-## Run it
-
-Developed with Python 3.12.
-
-```bash
-git clone https://github.com/Pranay0702/liver_disease_prediction-.git
-cd liver_disease_prediction-
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook liverDiseasePrediction.ipynb
-```
-
-Then choose **Run > Run All Cells**. The full run takes about 1–2 minutes on an 8-core Mac and regenerates the charts in `images/`. On macOS, XGBoost may also need `brew install libomp`.
-
 ## Project structure
 
 ```text
-├── liverDiseasePrediction.ipynb   # Full analysis
-├── liver_disease_dataset.csv      # Participants
-├── nafld_events.csv               # Dated diagnoses
-├── images/                        # Charts used in this README
-├── requirements.txt               # Python dependencies
-└── README.md
+├── app.py                           # Streamlit demo
+├── nafld_mortality_analysis.ipynb   # Full analysis and model selection
+├── nafld/
+│   ├── data.py                      # Load data and build features
+│   ├── train.py                     # Train, evaluate and save the final model
+│   └── predict.py                   # Predict and explain one person's risk
+├── data/                            # Participants and medical events
+├── models/                          # Saved model and test metrics
+├── tests/                           # Data, model and app tests
+├── images/                          # README images
+└── .github/workflows/tests.yml      # Runs the tests on every push to main
 ```
 
 ## Limitations
 
+- **Weak for younger people:** the model misses most deaths among people under 70.
 - **No usable lab results:** the study's lab table (`nafld2`) was left out because total cholesterol is identical to HDL, and systolic blood pressure to diastolic, in the published file.
 - **Missing data:** 28% of BMI values are filled with the median, and "no record" of a condition is treated as not having it.
 - **One study population:** the model has not been tested on people from anywhere else.
@@ -239,7 +275,7 @@ Then choose **Run > Run All Cells**. The full run takes about 1–2 minutes on a
 - Validate the model on a different population.
 - Obtain correct lab results, such as cholesterol, blood pressure and liver enzymes.
 - Test the Cox model's assumptions, and try a random survival forest.
-- Build a small demo app.
+- Predict risk within a fixed period, such as 5 years.
 
 ## Reference
 

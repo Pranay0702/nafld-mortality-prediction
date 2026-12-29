@@ -1,0 +1,8 @@
+# Also needed for the notebook and tests
+-r requirements.txt
+imbalanced-learn==0.12.3
+matplotlib==3.9.2
+notebook
+pytest==7.4.4
+seaborn==0.13.2
+statsmodels==0.14.2

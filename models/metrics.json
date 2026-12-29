@@ -1,0 +1,65 @@
+{
+  "threshold": 0.2097,
+  "test": {
+    "people": 3510,
+    "deaths": 273,
+    "roc_auc": 0.8522,
+    "pr_auc": 0.4255,
+    "brier": 0.0555,
+    "precision": 0.4244,
+    "recall": 0.4835,
+    "f1": 0.4521
+  },
+  "test_by_group": {
+    "Female": {
+      "people": 1879,
+      "deaths": 123,
+      "roc_auc": 0.8603,
+      "pr_auc": 0.413,
+      "brier": 0.0478,
+      "precision": 0.4085,
+      "recall": 0.4715,
+      "f1": 0.4377
+    },
+    "Male": {
+      "people": 1631,
+      "deaths": 150,
+      "roc_auc": 0.8438,
+      "pr_auc": 0.449,
+      "brier": 0.0645,
+      "precision": 0.4379,
+      "recall": 0.4933,
+      "f1": 0.4639
+    },
+    "Under 50": {
+      "people": 1456,
+      "deaths": 22,
+      "roc_auc": 0.7085,
+      "pr_auc": 0.0802,
+      "brier": 0.0146,
+      "precision": 1.0,
+      "recall": 0.0455,
+      "f1": 0.087
+    },
+    "50 to 69": {
+      "people": 1573,
+      "deaths": 108,
+      "roc_auc": 0.741,
+      "pr_auc": 0.2471,
+      "brier": 0.0586,
+      "precision": 0.381,
+      "recall": 0.1481,
+      "f1": 0.2133
+    },
+    "70 and over": {
+      "people": 481,
+      "deaths": 143,
+      "roc_auc": 0.767,
+      "pr_auc": 0.5723,
+      "brier": 0.1692,
+      "precision": 0.4291,
+      "recall": 0.8042,
+      "f1": 0.5596
+    }
+  }
+}
